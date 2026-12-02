@@ -4,203 +4,468 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thiruppathi K | Linux & Cloud Administrator</title>
-<meta name="description" content="Official portfolio of Thiruppathi K - Linux Server Administrator, AWS and Networking professional.">
+
+<title>Thiruppathi K | Linux Server Administrator</title>
+
+<meta name="description" content="Thiruppathi K - Linux Server Administrator, AWS, Networking and Infrastructure professional.">
 
 <style>
 :root {
-  --bg: #080e1b;
-  --card: #111c30;
-  --blue: #38bdf8;
-  --text: #f1f5f9;
-  --muted: #a6b4c8;
+  --bg: #120707;
+  --surface: #211010;
+  --card: #2b1515;
+  --red: #dc2626;
+  --red-light: #ef4444;
+  --yellow: #facc15;
+  --white: #ffffff;
+  --muted: #d1baba;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  font-family: 'Segoe UI', Arial, sans-serif;
   background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  color: var(--white);
   line-height: 1.7;
 }
+
+a {
+  text-decoration: none;
+}
+
+/* NAVIGATION */
+
 nav {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 8%;
-  background: rgba(8,14,27,.95);
-  border-bottom: 1px solid #26364c;
+  padding: 17px 8%;
+  background: rgba(18,7,7,.96);
+  border-bottom: 1px solid #632020;
+  backdrop-filter: blur(12px);
 }
-.logo { font-size: 23px; font-weight: bold; color: var(--blue); }
-nav a {
-  color: var(--text);
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--yellow);
 }
-nav a:hover { color: var(--blue); }
-.hero {
-  min-height: 80vh;
+
+.logo span {
+  color: var(--red-light);
+}
+
+.nav-links {
   display: flex;
-  flex-direction: column;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--yellow);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 90vh;
+  padding: 100px 20px;
+  display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 80px 20px;
-  background: radial-gradient(ellipse at top, #12345a, var(--bg) 70%);
+  background:
+    radial-gradient(circle at top, #7f1d1d, transparent 60%),
+    linear-gradient(135deg, #120707, #2b0909);
 }
+
+.hero-content {
+  max-width: 850px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .tag {
-  color: var(--blue);
-  border: 1px solid #25658b;
-  padding: 7px 18px;
+  display: inline-block;
+  color: var(--yellow);
+  border: 1px solid var(--red);
   border-radius: 30px;
+  padding: 8px 20px;
   margin-bottom: 25px;
   font-size: 13px;
+  letter-spacing: 1px;
 }
-h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.2; }
-h1 span { color: var(--blue); }
-.hero h2 { margin-top: 20px; font-size: 21px; color: #cbd5e1; }
-.hero p { max-width: 650px; margin: 20px auto; color: var(--muted); }
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 75px);
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: var(--yellow);
+}
+
+.hero h2 {
+  font-size: clamp(17px, 3vw, 24px);
+  margin-top: 20px;
+  color: #ffe4e4;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 25px auto;
+}
+
+.buttons {
+  margin-top: 30px;
+}
+
 .btn {
   display: inline-block;
-  background: var(--blue);
-  color: #07111f;
-  text-decoration: none;
-  padding: 12px 25px;
+  background: var(--yellow);
+  color: #180707;
+  padding: 13px 25px;
   border-radius: 8px;
+  margin: 7px;
   font-weight: bold;
-  margin: 8px;
+  transition: .3s;
 }
-.btn.outline {
-  background: transparent;
-  border: 1px solid var(--blue);
-  color: var(--blue);
+
+.btn:hover {
+  background: white;
+  transform: translateY(-3px);
 }
-section { padding: 75px 9%; }
+
+.btn-red {
+  background: var(--red);
+  color: white;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 9%;
+  scroll-margin-top: 75px;
+}
+
 .section-title {
   text-align: center;
-  font-size: 32px;
-  margin-bottom: 38px;
+  font-size: 35px;
+  margin-bottom: 45px;
 }
-.section-title span { color: var(--blue); }
-.about {
+
+.section-title span {
+  color: var(--yellow);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  background: var(--red);
+  margin: 12px auto;
+  border-radius: 5px;
+}
+
+/* ABOUT */
+
+.about-box {
   max-width: 850px;
   margin: auto;
+  padding: 35px;
+  background: var(--surface);
+  border: 1px solid #632020;
+  border-radius: 15px;
   text-align: center;
+}
+
+.about-box p {
   color: var(--muted);
+  margin-bottom: 15px;
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-.card {
-  background: var(--card);
-  padding: 25px;
-  border: 1px solid #26364c;
-  border-radius: 13px;
-  transition: .25s;
-}
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--blue);
-}
-.card h3 { color: var(--blue); margin-bottom: 12px; }
-.card p { color: var(--muted); font-size: 14px; }
+
+/* SKILLS */
+
 .skills {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 15px;
 }
+
 .skill {
-  background: #14243b;
-  border: 1px solid #285274;
-  color: #bae6fd;
-  padding: 10px 17px;
+  background: #351414;
+  border: 1px solid #a52a2a;
+  color: var(--yellow);
+  padding: 12px 20px;
   border-radius: 8px;
+  transition: .3s;
+}
+
+.skill:hover {
+  background: var(--red);
+  color: white;
+  transform: translateY(-4px);
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  padding: 27px;
+  border: 1px solid #632020;
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--yellow);
+  box-shadow: 0 10px 30px #0005;
+}
+
+.card h3 {
+  color: var(--yellow);
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.card p {
+  color: var(--muted);
   font-size: 14px;
 }
+
+.card-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+/* EXPERIENCE */
+
 .timeline {
-  max-width: 800px;
+  max-width: 850px;
   margin: auto;
 }
-.timeline .card { margin-bottom: 20px; }
-.date { color: var(--blue); font-size: 13px; }
-.contact { text-align: center; }
-.contact p { color: var(--muted); margin: 15px; }
+
+.timeline .card {
+  margin-bottom: 25px;
+  border-left: 4px solid var(--red);
+}
+
+.date {
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.company {
+  color: #ffaaaa;
+  margin-bottom: 10px;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align: center;
+  background: linear-gradient(135deg, #3b1010, #170707);
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 15px auto;
+  max-width: 650px;
+}
+
+/* FOOTER */
+
 footer {
-  padding: 25px;
+  padding: 30px 15px;
   text-align: center;
   color: var(--muted);
-  border-top: 1px solid #26364c;
-  font-size: 13px;
+  border-top: 1px solid #632020;
+  font-size: 14px;
 }
-@media(max-width:650px) {
-  nav { flex-direction: column; gap: 10px; }
-  nav a { margin: 0 7px; font-size: 12px; }
-  section { padding: 55px 6%; }
-  .hero { min-height: 70vh; }
+
+footer span {
+  color: var(--yellow);
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+  nav {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 5%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .hero {
+    min-height: 75vh;
+  }
+
+  .about-box {
+    padding: 22px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
-  <div class="logo">TK.</div>
-  <div>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </div>
+  <div class="logo">THIRUPPATHI<span>.</span></div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
+<!-- HERO -->
+
 <header class="hero" id="home">
-  <div class="tag">AVAILABLE FOR PROFESSIONAL OPPORTUNITIES</div>
-  <h1>Hi, I'm <span>Thiruppathi K</span></h1>
-  <h2>Linux Server Administrator | Linux & AWS | CCNA</h2>
-  <p>
-    Passionate about Linux server administration, cloud infrastructure,
-    networking, mail servers and secure server management.
-    Building reliable and secure IT infrastructure.
-  </p>
-  <div>
-    <a class="btn" href="#experience">Explore My Experience</a>
-    <a class="btn outline"
-       href="https://www.linkedin.com/in/thiruppathi-k-ece/"
-       target="_blank">LinkedIn Profile</a>
+  <div class="hero-content">
+
+    <div class="tag">
+      LINUX • CLOUD • NETWORKING
+    </div>
+
+    <h1>
+      Hello, I'm<br>
+      <span>Thiruppathi K</span>
+    </h1>
+
+    <h2>
+      Linux Server Administrator | AWS | CCNA
+    </h2>
+
+    <p>
+      Passionate about Linux server administration,
+      cloud infrastructure, networking and secure
+      server management. Focused on building reliable
+      and efficient IT infrastructure.
+    </p>
+
+    <div class="buttons">
+      <a href="#experience" class="btn">
+        Explore My Experience
+      </a>
+
+      <a href="https://www.linkedin.com/in/thiruppathi-k-ece/"
+         target="_blank"
+         rel="noopener"
+         class="btn btn-red">
+        LinkedIn Profile
+      </a>
+    </div>
+
   </div>
 </header>
 
+<!-- ABOUT -->
+
 <section id="about">
-  <h2 class="section-title">About <span>Me</span></h2>
-  <div class="about">
+
+  <h2 class="section-title">
+    About <span>Me</span>
+  </h2>
+
+  <div class="about-box">
+
     <p>
-      I'm Thiruppathi K, a Linux Server Administrator based in
-      Theni, Tamil Nadu, India. I have professional experience
-      in Linux server administration, networking and server operations.
+      I'm Thiruppathi K, a Linux Server Administrator
+      based in Theni, Tamil Nadu, India.
     </p>
-    <br>
+
     <p>
-      My technical interests include Linux and AWS environments,
-      DNS records management, server configuration and maintenance,
-      troubleshooting, mail server administration and infrastructure security.
+      I have professional experience in Linux server
+      administration, networking and server operations.
     </p>
+
+    <p>
+      My technical interests include Linux and AWS
+      environments, DNS management, mail server
+      administration, server configuration,
+      troubleshooting and infrastructure security.
+    </p>
+
   </div>
+
 </section>
 
+<!-- SKILLS -->
+
 <section id="skills">
-  <h2 class="section-title">Technical <span>Skills</span></h2>
+
+  <h2 class="section-title">
+    Technical <span>Skills</span>
+  </h2>
+
   <div class="skills">
+
     <span class="skill">Linux Administration</span>
     <span class="skill">AWS</span>
     <span class="skill">CCNA</span>
+    <span class="skill">Networking</span>
     <span class="skill">Zimbra</span>
     <span class="skill">Postfix</span>
     <span class="skill">PMTA</span>
@@ -209,80 +474,203 @@ footer {
     <span class="skill">SSL Deployment</span>
     <span class="skill">Server Hardening</span>
     <span class="skill">Firewall Configuration</span>
-    <span class="skill">Networking</span>
     <span class="skill">Troubleshooting</span>
+
   </div>
+
 </section>
 
+<!-- EXPERIENCE -->
+
 <section id="experience">
-  <h2 class="section-title">Professional <span>Experience</span></h2>
+
+  <h2 class="section-title">
+    Professional <span>Experience</span>
+  </h2>
+
   <div class="timeline">
 
     <div class="card">
-      <div class="date">AUGUST 2026 – PRESENT</div>
+
+      <div class="date">
+        AUGUST 2026 – PRESENT
+      </div>
+
       <h3>Linux Server Administrator</h3>
-      <h4>Sixth Star Technologies</h4>
-      <p>Full-time | Chennai, Tamil Nadu</p>
-      <p>DNS Management, cPanel and Linux server administration.</p>
+
+      <div class="company">
+        Sixth Star Technologies
+      </div>
+
+      <p>
+        Full-time | Chennai, Tamil Nadu
+      </p>
+
+      <p>
+        Linux server administration, DNS management
+        and cPanel-related infrastructure work.
+      </p>
+
     </div>
 
     <div class="card">
-      <div class="date">APRIL 2026 – JULY 2026</div>
+
+      <div class="date">
+        APRIL 2026 – JULY 2026
+      </div>
+
       <h3>Network Engineer</h3>
-      <h4>Network Rhinos</h4>
-      <p>Part-time | On-site | Chennai</p>
-      <p>CCNA networking concepts, routing, troubleshooting,
-      AWS services and Linux server management.</p>
+
+      <div class="company">
+        Network Rhinos
+      </div>
+
+      <p>
+        Part-time | On-site | Chennai
+      </p>
+
+      <p>
+        Networking, routing concepts, troubleshooting
+        and infrastructure operations.
+      </p>
+
     </div>
 
     <div class="card">
-      <div class="date">AUGUST 2025 – APRIL 2026</div>
+
+      <div class="date">
+        AUGUST 2025 – APRIL 2026
+      </div>
+
       <h3>Associate Server Administrator</h3>
-      <h4>Vintorix Private Limited</h4>
-      <p>Full-time | Chennai, Tamil Nadu</p>
-      <p>Server configuration, DNS management and server administration.</p>
+
+      <div class="company">
+        Vintorix Private Limited
+      </div>
+
+      <p>
+        Full-time | Chennai, Tamil Nadu
+      </p>
+
+      <p>
+        Server administration, configuration,
+        DNS management and server operations.
+      </p>
+
     </div>
 
   </div>
+
 </section>
+
+<!-- EDUCATION -->
 
 <section id="education">
-  <h2 class="section-title">My <span>Education</span></h2>
+
+  <h2 class="section-title">
+    My <span>Education</span>
+  </h2>
+
   <div class="grid">
+
     <div class="card">
-      <h3>Nadar Saraswathi College of Engineering and Technology</h3>
-      <p>Theni, Tamil Nadu, India</p>
-      <p>Engineering education</p>
+
+      <div class="card-icon">🎓</div>
+
+      <h3>
+        Nadar Saraswathi College of Engineering
+        and Technology
+      </h3>
+
+      <p>
+        Theni, Tamil Nadu, India
+      </p>
+
+      <p>
+        Engineering education
+      </p>
+
     </div>
+
   </div>
+
 </section>
+
+<!-- CERTIFICATIONS -->
 
 <section id="certifications">
-  <h2 class="section-title">Certifications & <span>Learning</span></h2>
+
+  <h2 class="section-title">
+    Certifications & <span>Learning</span>
+  </h2>
+
   <div class="grid">
+
     <div class="card">
+
+      <div class="card-icon">🏅</div>
+
       <h3>CCNA</h3>
-      <p>Networking training and core routing and troubleshooting concepts.</p>
+
+      <p>
+        Networking training and core routing
+        and troubleshooting concepts.
+      </p>
+
     </div>
+
     <div class="card">
+
+      <div class="card-icon">🔐</div>
+
       <h3>Network Security</h3>
-      <p>Course completion certificate shared on LinkedIn.</p>
+
+      <p>
+        Network security learning and
+        professional development.
+      </p>
+
     </div>
+
   </div>
+
 </section>
+
+<!-- CONTACT -->
 
 <section id="contact" class="contact">
-  <h2 class="section-title">Let's <span>Connect</span></h2>
-  <p>Interested in Linux, Cloud Infrastructure, Networking
-  and Server Administration opportunities?</p>
-  <a class="btn"
-     href="https://www.linkedin.com/in/thiruppathi-k-ece/"
-     target="_blank">Connect on LinkedIn</a>
+
+  <h2 class="section-title">
+    Let's <span>Connect</span>
+  </h2>
+
+  <p>
+    Interested in Linux, Cloud Infrastructure,
+    Networking and Server Administration opportunities?
+    Let's connect professionally.
+  </p>
+
+  <a
+    class="btn"
+    href="https://www.linkedin.com/in/thiruppathi-k-ece/"
+    target="_blank"
+    rel="noopener">
+    Connect on LinkedIn
+  </a>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-  © 2026 Thiruppathi K | Personal Portfolio
-  <br>Built with HTML, CSS and GitHub Pages
+
+  © 2026 <span>Thiruppathi K</span>.
+  All Rights Reserved.
+
+  <br>
+
+  Designed with HTML, CSS and GitHub Pages.
+
 </footer>
 
 </body>
